@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.gguf
+/models/
+logs/*.log
+logs/*.csv
+.pytest_cache/
+.DS_Store

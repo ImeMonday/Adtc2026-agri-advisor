@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ADTC: Pull Model",
+      "type": "shell",
+      "command": "bash scripts/setup_model.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "ADTC: Run App",
+      "type": "shell",
+      "command": "python -m app.main",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "ADTC: Run Memory Watchdog",
+      "type": "shell",
+      "command": "python scripts/memory_watchdog.py",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "ADTC: Profile Run",
+      "type": "shell",
+      "command": "bash scripts/profile_run.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "ADTC: Run Tests",
+      "type": "shell",
+      "command": "pytest -v",
+      "problemMatcher": []
+    }
+  ]
+}

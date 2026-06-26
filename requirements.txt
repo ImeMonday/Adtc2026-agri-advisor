@@ -1,0 +1,4 @@
+requests>=2.31
+scikit-learn>=1.4
+psutil>=5.9
+pytest>=8.0

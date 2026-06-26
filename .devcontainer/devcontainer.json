@@ -1,0 +1,48 @@
+{
+  "name": "ADTC 2026 - Laptop LLM Challenge",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+
+  // --- THIS IS THE IMPORTANT PART ---
+  // Caps the container at 7GB RAM with no swap, the same hard ceiling
+  // used by the ADTC judging audit. If your app OOMs here, it would
+  // have scored 0 on the real benchmark too. Catch it now, not in August.
+  "runArgs": [
+    "--memory=7g",
+    "--memory-swap=7g",
+    "--cpus=4"
+  ],
+
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    }
+  },
+
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "eamodio.gitlens",
+        "yzhang.markdown-all-in-one",
+        "humao.rest-client",
+        "ms-python.black-formatter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+
+  "forwardPorts": [11434],
+  "portsAttributes": {
+    "11434": {
+      "label": "Ollama API",
+      "onAutoForward": "silent"
+    }
+  }
+}
