@@ -70,6 +70,17 @@ the risk engine.
 
 Type `/yo` at any time for the Yoruba menu mode, or `exit` to quit.
 
+## Running the web UI
+
+````bash
+python -m app.web
+```
+
+Open http://localhost:5000 (or the WSL host IP printed in the terminal
+if localhost does not resolve in your setup) in a browser. Includes a
+color-coded risk badge, a low-confidence warning, and the same Yoruba
+menu mode as the CLI.
+
 ## Testing
 
 ```bash

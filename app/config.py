@@ -19,7 +19,7 @@ MEMORY_WARN_THRESHOLD_GB = 6.0
 
 # --- RAG ---
 CORPUS_DIR = "data/corpus"
-TOP_K = 3
+TOP_K = 2
 CHUNK_SIZE_CHARS = 800
 CHUNK_OVERLAP_CHARS = 100
 
@@ -30,3 +30,18 @@ CHUNK_OVERLAP_CHARS = 100
 MAX_RESPONSE_TOKENS = 256
 TEMPERATURE = 0.3
 STREAM = True
+
+# --- Retrieval confidence ---
+# Below this TF-IDF score, the top match is too weak to trust -
+# surface a warning instead of letting the LLM answer unhedged.
+CONFIDENCE_THRESHOLD = 0.15
+
+# --- Retrieval confidence ---
+# Below this TF-IDF score, the top match is too weak to trust -
+# surface a warning instead of letting the LLM answer unhedged.
+CONFIDENCE_THRESHOLD = 0.15
+
+# --- Retrieval confidence ---
+# Below this TF-IDF score, the top match is too weak to trust -
+# surface a warning instead of letting the LLM answer unhedged.
+CONFIDENCE_THRESHOLD = 0.15

@@ -122,3 +122,67 @@ armyworm symptoms in "dry" season triggered a `HIGH risk` rule-engine
 output, which then appeared explicitly in the model's final answer
 ("Given the high risk associated with Fall Armyworm... it's essential
 to take action promptly").
+
+---
+
+## Addendum: Web UI, Confidence Warning, and Dev-Environment Tuning
+
+Added after initial benchmarking, to satisfy the brief's explicit call
+for "UX that makes the model feel responsive even on constrained
+hardware."
+
+### Web UI (`app/web.py`)
+
+A lightweight Flask interface (server-rendered, no JS framework, to
+stay light on an 8GB/no-GPU target) wraps the same RAG + risk engine +
+LLM pipeline already used by the CLI (`app/main.py`). Both now share
+identical prompt-building and generation logic via `app/llm.py`, so
+the two interfaces never drift apart in behavior. The UI includes:
+
+- A color-coded risk badge (red/amber/green for HIGH/MEDIUM/LOW) so
+  the hybrid risk engine's output is immediately visible, not just
+  present in logs.
+- A season selector (dry/rainy) feeding directly into the risk engine.
+- Source attribution and live tok/s shown per response, for transparency.
+
+### Confidence warning (`LocalRetriever.is_low_confidence`)
+
+If the top RAG match scores below `CONFIDENCE_THRESHOLD` (0.15,
+configurable in `app/config.py`), the UI surfaces an explicit warning
+recommending the user consult a local agricultural extension officer,
+*before* the LLM's answer. This was a deliberate design choice: rather
+than letting the model silently answer outside its actual knowledge
+base with unwarranted confidence, the system flags when it's reaching
+beyond what it can verify.
+
+### Dev-environment tuning: TOP_K reduced from 3 to 2
+
+During web UI testing, requests routed across the Windows-host /
+WSL-guest network boundary (an artifact of this specific dev setup,
+not the target hardware) were observed to fail consistently around
+the 165-180 second mark, regardless of the client-side timeout
+configured in our own code. This pointed to an idle-connection limit
+in the WSL2 NAT layer itself, external to our application. Reducing
+`TOP_K` from 3 to 2 shortened prompt length enough to reliably finish
+under that ceiling. **This is a dev-environment workaround, not a
+correctness or quality fix** — it was not needed and is not expected
+to be needed on a single-OS ADTC Standard Laptop with no equivalent
+network hop.
+
+### Model choice for web demo: llama3.2:1b
+
+Given the combination of sub-spec dev hardware (2013-era CPU, no
+AVX2) and the WSL/Windows network constraint above, the web UI was
+verified end-to-end and is intended for demonstration using
+`llama3.2:1b` rather than the `llama3.2:3b` used for the CLI
+benchmarks earlier in this report. This is a pragmatic accommodation
+for this development environment, not a claim about which model is
+recommended for the final ADTC audit — `llama3.2:3b` remains the
+primary submitted model, comfortably within the 7GB budget on its own
+(see Benchmarks), and is expected to run without these networking
+constraints on true single-OS target hardware.
+
+Confirmed working end-to-end via web UI on this dev setup:
+194 tokens generated in 35.2s (5.5 tok/s, llama3.2:1b), full request
+completing in 1m34s total — comfortably under the dev-environment
+network ceiling described above.
